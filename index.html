@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Патрик — Жизнь проще, если ты звезда</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-light: #e0f2f7;
+            --bg-dark: #1c3b4a;
+            --text-dark: #1c3b4a;
+            --text-light: #ffffff;
+            --accent-pink: #ff7b89;
+            --accent-green: #b5d56a;
+            --accent-yellow: #fce8c7;
+            --accent-blue: #1a7b9e;
+            --border-color: #1c3b4a;
+            --muted: #4a6b7a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            /* чтобы ничего не вылезало по горизонтали */
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-weight: 700;
+        }
+
+        .text-pink {
+            color: var(--accent-pink);
+        }
+
+        section,
+        div[id] {
+            scroll-margin-top: 80px;
+        }
+
+        /* ============ ШАПКА ============ */
+        header {
+            background-color: #d1e8f0;
+            padding: 20px 0;
+            border-bottom: 2px solid var(--border-color);
+            position: relative;
+            z-index: 100;
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .logo-star {
+            color: var(--accent-pink);
+            font-size: 1.5rem;
+            margin-right: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            margin-left: 25px;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-pink);
+        }
+
+        /* Кнопка бургера — видна только на телефоне */
+        .burger {
+            display: none;
+            background: none;
+            border: 2px solid var(--border-color);
+            border-radius: 5px;
+            font-size: 1.4rem;
+            line-height: 1;
+            padding: 6px 12px;
+            cursor: pointer;
+            color: var(--text-dark);
+        }
+
+        /* ============ HERO ============ */
+        .hero {
+            padding: 80px 0;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+        }
+
+        .hero-text {
+            flex: 1 1 50%;
+            min-width: 0;
+        }
+
+        .hero-subtitle {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent-pink);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-subtitle::before {
+            content: "";
+            display: inline-block;
+            width: 30px;
+            height: 2px;
+            background-color: var(--accent-pink);
+            margin-right: 10px;
+            flex-shrink: 0;
+        }
+
+        .hero-text h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            /* резиновый размер */
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            max-width: 450px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: var(--accent-pink);
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 700;
+            font-family: inherit;
+            font-size: 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .link-simple {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            border-bottom: 1px solid var(--text-dark);
+        }
+
+        .hero-image {
+            flex: 1 1 50%;
+            display: flex;
+            justify-content: flex-end;
+            min-width: 0;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 500px;
+            border: 2px solid var(--border-color);
+            border-radius: 5px;
+        }
+
+        /* ============ ABOUT ============ */
+        .about {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            font-size: clamp(1.6rem, 4vw, 2.5rem);
+            margin-bottom: 40px;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .about-text h3 {
+            font-size: clamp(1.3rem, 3vw, 1.8rem);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .about-text p {
+            margin-bottom: 15px;
+        }
+
+        .quote {
+            background: white;
+            padding: 15px 20px;
+            border-left: 4px solid var(--accent-green);
+            font-style: italic;
+            margin-top: 20px;
+            font-weight: 500;
+        }
+
+        .about-list {
+            list-style: none;
+        }
+
+        .about-list li {
+            border-bottom: 1px solid #b0c4cc;
+            padding: 20px 0;
+        }
+
+        .about-list li:first-child {
+            border-top: 1px solid #b0c4cc;
+        }
+
+        .about-list h4 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .about-list p {
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+
+        /* ============ DOSSIER ============ */
+        .dossier {
+            padding: 60px 0;
+            border-top: 1px solid #b0c4cc;
+        }
+
+        .dossier-header {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent-blue);
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border: 1px solid var(--border-color);
+        }
+
+        .card h4 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            font-size: 0.9rem;
+        }
+
+        /* ============ FRIENDS BAR ============ */
+        .friends-bar {
+            background-color: var(--accent-green);
+            padding: 20px 0;
+            border-top: 2px solid var(--border-color);
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .friends-bar .container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            flex-wrap: wrap;
+        }
+
+        .friends-bar .label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            font-weight: 500;
+            margin-right: 10px;
+        }
+
+        .dot {
+            color: var(--accent-pink);
+            font-size: 1.5rem;
+            line-height: 1;
+        }
+
+        /* ============ FACTS ============ */
+        .facts-section {
+            padding: 60px 0;
+            background-color: var(--accent-yellow);
+        }
+
+        .facts-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .fact-box {
+            padding: 40px;
+            border: 2px solid var(--border-color);
+        }
+
+        .fact-box.pink {
+            background-color: var(--accent-pink);
+        }
+
+        .fact-box.blue {
+            background-color: var(--accent-blue);
+            color: white;
+        }
+
+        .fact-box h4 {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .fact-box h3 {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            line-height: 1.2;
+            margin-bottom: 30px;
+        }
+
+        .fact-box .btn {
+            background: white;
+        }
+
+        .quote-mark {
+            font-size: 3rem;
+            line-height: 1;
+            color: var(--accent-green);
+            font-family: serif;
+            margin-bottom: 10px;
+        }
+
+        .author {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            opacity: 0.85;
+            letter-spacing: 1px;
+        }
+
+        /* ============ GALLERY ============ */
+        .gallery {
+            padding: 60px 0;
+        }
+
+        .gallery-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 30px;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .gallery-header h2 {
+            font-size: clamp(1.6rem, 4vw, 2.5rem);
+        }
+
+        .gallery-header p {
+            font-size: 0.85rem;
+            text-align: right;
+            max-width: 220px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .gallery-item {
+            border: 2px solid var(--border-color);
+            background: white;
+            cursor: zoom-in;
+            overflow: hidden;
+            transition: transform 0.2s;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-3px);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            aspect-ratio: 4/3;
+            object-fit: cover;
+        }
+
+        .gallery-item p {
+            background-color: #d1e8f0;
+            padding: 15px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            border-top: 2px solid var(--border-color);
+        }
+
+        /* ============ КОНТАКТЫ ============ */
+        .contact {
+            padding: 60px 0;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .contact-text h2 {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .contact-text p {
+            font-size: 1rem;
+            max-width: 320px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            color: var(--muted);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #b0c4cc;
+            background-color: #f0f9fc;
+            font-family: inherit;
+            font-size: 1rem;
+            color: var(--text-dark);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* ============ ПОДВАЛ ============ */
+        footer {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            padding: 40px 0;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+        }
+
+        .footer-logo .logo-star {
+            color: var(--accent-pink);
+        }
+
+        .footer-center {
+            text-align: center;
+            font-size: 0.8rem;
+            opacity: 0.85;
+        }
+
+        .footer-up {
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            color: var(--text-light);
+        }
+
+        /* ============ ЛАЙТБОКС ============ */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 30, 40, 0.92);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 95vw;
+            max-height: 90vh;
+            object-fit: contain;
+            border: 3px solid #fff;
+            border-radius: 6px;
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 2.5rem;
+            cursor: pointer;
+            line-height: 1;
+            padding: 5px 10px;
+        }
+
+        .lightbox-close:hover {
+            color: var(--accent-pink);
+        }
+
+        /* ============ ПЛАНШЕТ (768–1023px) ============ */
+        @media (max-width: 1023px) {
+            .hero {
+                padding: 60px 0;
+            }
+
+            .hero-content {
+                gap: 30px;
+            }
+
+            .cards-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about-grid {
+                gap: 30px;
+            }
+        }
+
+        /* ============ ТЕЛЕФОН (≤767px) ============ */
+        @media (max-width: 767px) {
+            .hero {
+                padding: 40px 0;
+            }
+
+            .hero-content {
+                flex-direction: column-reverse;
+                text-align: left;
+            }
+
+            .hero-image {
+                justify-content: center;
+            }
+
+            .hero-image img {
+                max-width: 100%;
+            }
+
+            .hero-text p {
+                max-width: 100%;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .hero-buttons .btn {
+                text-align: center;
+            }
+
+            .link-simple {
+                text-align: center;
+                padding: 8px 0;
+            }
+
+            /* Бургер-меню */
+            .burger {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: calc(100% + 20px);
+                left: 0;
+                right: 0;
+                background: #d1e8f0;
+                flex-direction: column;
+                align-items: stretch;
+                padding: 10px 20px 20px;
+                border-bottom: 2px solid var(--border-color);
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .nav-links a {
+                margin: 10px 0;
+                font-size: 1rem;
+            }
+
+            /* Одноколоночные сетки */
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .facts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .contact-text p {
+                max-width: 100%;
+            }
+
+            .fact-box {
+                padding: 25px;
+            }
+
+            .gallery-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .gallery-header p {
+                text-align: left;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .friends-bar .container {
+                font-size: 0.95rem;
+                gap: 10px;
+            }
+
+            .friends-bar .label {
+                width: 100%;
+                margin-right: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ШАПКА -->
+    <header>
+        <div class="container nav-wrapper">
+            <div class="logo"><span class="logo-star">★</span> ПАТРИК</div>
+            <button class="burger" id="burger" aria-label="Меню">☰</button>
+            <nav class="nav-links" id="navLinks">
+                <a href="#about">О Патрике</a>
+                <a href="#facts">Факты</a>
+                <a href="#gallery">Галерея</a>
+                <a href="#contact">Написать</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <div class="hero-subtitle">Добро пожаловать в Бикини-Боттом</div>
+                <h1>Жизнь проще,<br>если ты <span class="text-pink">звезда</span></h1>
+                <p>Привет! Я Патрик. Эксперт по отдыху, ловец медуз и лучший друг, которого только можно найти под
+                    камнем.</p>
+                <div class="hero-buttons">
+                    <a href="#about" class="btn">Познакомиться →</a>
+                    <a href="#facts" class="link-simple">Узнать случайный факт</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="patrick1.jpg">
+            </div>
+        </div>
+    </section>
+
+    <!-- О ПАТРИКЕ -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="dossier-header">Главная звезда</div>
+            <h2 class="section-title">Кто такой Патрик?</h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <h3>Розовый, круглый и совершенно <span class="text-pink">непредсказуемый.</span></h3>
+                    <p>Патрик — розовая морская звезда и один из главных жителей Бикини-Боттома. Он живёт под большим
+                        камнем по соседству с Губкой Бобом, любит мороженое и всегда готов поддержать друга — особенно
+                        если для этого не нужно рано вставать.</p>
+                    <p>Его простодушие часто становится причиной забавных ситуаций, но именно искренность, спокойствие и
+                        безграничная фантазия делают Патрика незаменимым участником приключений.</p>
+                    <div class="quote">«Может, я и глупый, но я не тупой!»</div>
+                </div>
+                <div class="about-list-wrapper">
+                    <ul class="about-list">
+                        <li>
+                            <h4>Верный друг</h4>
+                            <p>Никогда не оставит товарища одного в приключении.</p>
+                        </li>
+                        <li>
+                            <h4>Мастер отдыха</h4>
+                            <p>Знает, как превратить ничего-неделание в искусство.</p>
+                        </li>
+                        <li>
+                            <h4>Большой оптимист</h4>
+                            <p>Даже под камнем всегда видит светлую сторону.</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ДОСЬЕ -->
+    <section class="dossier">
+        <div class="container">
+            <div class="dossier-header">Короткое досье</div>
+            <h2 class="section-title">Всё самое важное<br>о Патрике</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <h4>Кто он</h4>
+                    <p>Розовая морская звезда, житель подводного города Бикини-Боттом.</p>
+                </div>
+                <div class="card">
+                    <h4>Где живёт</h4>
+                    <p>Под большим коричневым камнем на улице Ракушечной, рядом с Губкой Бобом и Сквидвардом.</p>
+                </div>
+                <div class="card">
+                    <h4>Характер</h4>
+                    <p>Добродушный, наивный, эмоциональный и очень преданный своим друзьям.</p>
+                </div>
+                <div class="card">
+                    <h4>Увлечения</h4>
+                    <p>Ловля медуз, сон, просмотр телевизора, игры с Губкой Бобом и вкусная еда.</p>
+                </div>
+                <div class="card">
+                    <h4>Лучший друг</h4>
+                    <p>Губка Боб — постоянный напарник Патрика в прогулках, играх и неожиданных приключениях.</p>
+                </div>
+                <div class="card">
+                    <h4>Особая черта</h4>
+                    <p>Умеет находить радость в самых простых вещах и иногда неожиданно рассуждает как философ.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ДРУЗЬЯ -->
+    <div class="friends-bar">
+        <div class="container">
+            <span class="label">Мои друзья</span>
+            <span>Губка Боб</span><span class="dot">•</span>
+            <span>Сэнди</span><span class="dot">•</span>
+            <span>Сквидвард</span><span class="dot">•</span>
+            <span>Мистер Крабс</span>
+        </div>
+    </div>
+
+    <!-- ФАКТЫ -->
+    <section class="facts-section" id="facts">
+        <div class="container facts-grid">
+            <div class="fact-box pink">
+                <h4>Знали ли вы?</h4>
+                <h3>Патрик живёт под большим камнем по соседству с домом Губки Боба.</h3>
+                <button class="btn" id="randomFact">Еще один факт ↻</button>
+            </div>
+            <div class="fact-box blue">
+                <div class="quote-mark">“</div>
+                <h3>Лучшее время надеть полосатый свитер — всегда.</h3>
+                <p class="author">— Философия Патрика</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ГАЛЕРЕЯ -->
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <div class="gallery-header">
+                <div>
+                    <div class="dossier-header" style="color: var(--accent-blue);">Фотоальбом</div>
+                    <h2>Хорошие моменты</h2>
+                </div>
+                <p>Нажмите на карточку, чтобы рассмотреть ближе.</p>
+            </div>
+            <div class="gallery-grid" id="galleryGrid">
+                <div class="gallery-item">
+                    <img src="patrick1.jpg" alt="Патрик на работе">
+                    <p>Патрик на работе</p>
+                </div>
+                <div class="gallery-item">
+                    <img src="patrick2.jpg" alt="Эмоции Патрика">
+                    <p>Эмоции Патрика</p>
+                </div>
+                <div class="gallery-item">
+                    <img src="patrick3.jpg" alt="Малыш Патрик">
+                    <p>Малыш Патрик</p>
+                </div>
+                <div class="gallery-item">
+                    <img src="patrick4.jpg"
+                        alt="В гостях у бабушки">
+                    <p>В гостях у бабушки</p>
+                </div>
+                <div class="gallery-item">
+                    <img src="patrick5.jpg" alt="Семейная встреча">
+                    <p>Семейная встреча</p>
+                </div>
+                <div class="gallery-item">
+                    <img src="patrick6.jpg" alt="Грозный Патрик">
+                    <p>Грозный Патрик</p>
+                </div>
+                <div class="gallery-item">
+                    <img src="patrick7.jpg" alt="Секретное задание">
+                    <p>Секретное задание</p>
+                </div>
+                <div class="gallery-item">
+                    <img src="patrick8.jpg" alt="Отдых дома">
+                    <p>Отдых дома</p>
+                </div>
+                <div class="gallery-item">
+                    <img src="patrick9.jpg" alt="Выступление">
+                    <p>Выступление</p>
+                </div>
+            </div>
+            <p style="font-size: 0.8rem; margin-top: 20px; color: var(--muted);">Кадры из мультсериала «Губка Боб
+                Квадратные Штаны». Источник изображений: SpongeBob Wiki.</p>
+        </div>
+    </section>
+
+    <!-- ФОРМА -->
+    <section class="contact" id="contact">
+        <div class="container contact-grid">
+            <div class="contact-text">
+                <div class="dossier-header" style="color: var(--accent-blue);">Есть вопрос?</div>
+                <h2>Напиши<br><span class="text-pink">под камень</span></h2>
+                <p>Патрик обязательно прочитает сообщение. Возможно. Когда проснётся.</p>
+            </div>
+            <div class="contact-form">
+                <!-- Отправка через FormSubmit на restrenlive@gmail.com -->
+                <form action="https://formsubmit.co/restrenlive@gmail.com" method="POST">
+                    <input type="hidden" name="_subject" value="Новое сообщение с сайта Патрик!">
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="hidden" name="_template" value="table">
+                    <div class="form-group">
+                        <label for="name">Как тебя зовут?</label>
+                        <input type="text" id="name" name="name" class="form-control" placeholder="Ваше имя" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Твое сообщение</label>
+                        <textarea id="message" name="message" class="form-control"
+                            placeholder="Напишите что-нибудь весёлое..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn">Отправить пузырём →</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ПОДВАЛ -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-logo"><span class="logo-star">★</span> ПАТРИК</div>
+            <div class="footer-center">Учебный проект • 2026<br>Персонажи принадлежат их правообладателям</div>
+            <a href="#" class="footer-up">Наверх ↑</a>
+        </div>
+    </footer>
+
+    <!-- ЛАЙТБОКС -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" id="lightboxClose" aria-label="Закрыть">×</button>
+        <img src="" alt="Просмотр" id="lightboxImg">
+    </div>
+
+    <script>
+        /* ===== ЛАЙТБОКС ===== */
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxClose = document.getElementById('lightboxClose');
+
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const img = item.querySelector('img');
+                lightboxImg.src = img.src;
+                lightboxImg.alt = img.alt;
+                lightbox.classList.add('active');
+                document.body.style.overflow = 'hidden'; // блокируем скролл фона
+            });
+        });
+
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+            lightboxImg.src = '';
+            document.body.style.overflow = '';
+        }
+        lightboxClose.addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLightbox();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && lightbox.classList.contains('active')) closeLightbox();
+        });
+
+        /* ===== БУРГЕР-МЕНЮ ===== */
+        const burger = document.getElementById('burger');
+        const navLinks = document.getElementById('navLinks');
+        burger.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+        });
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => navLinks.classList.remove('open'));
+        });
+
+        /* ===== СЛУЧАЙНЫЙ ФАКТ ===== */
+        const facts = [
+            'Патрик живёт под большим камнем по соседству с домом Губки Боба.',
+            'Патрик умеет играть на барабанах животом.',
+            'Любимая еда Патрика — мороженое и крабсбургеры.',
+            'Патрик однажды получил премию «Лучший друг года».',
+            'Патрик спит больше 20 часов в сутки.',
+            'У Патрика есть сестра Сэм и бабушка.',
+            'Патрик считает, что губка — это не только предмет гигиены, но и лучший друг.'
+        ];
+        const factBox = document.querySelector('.fact-box.pink h3');
+        const randomFactBtn = document.getElementById('randomFact');
+        let lastIndex = -1;
+        randomFactBtn.addEventListener('click', () => {
+            let idx;
+            do { idx = Math.floor(Math.random() * facts.length); } while (idx === lastIndex && facts.length > 1);
+            lastIndex = idx;
+            factBox.textContent = facts[idx];
+        });
+    </script>
+</body>
+
+</html>
